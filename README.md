@@ -32,9 +32,9 @@ The system uses a **file-based storage** implementation for reading and writing 
 
 ## 👨‍💻 Team Members
 
-| Name | ID | GitHub Profile |
-| :--- | :--- | :--- |
-| **David Girges** | [@DavidGirges1](https://github.com/DavidGirges1) |
+| Name |
+| :--- |
+| **David Girges** 
 | **Mostafa Sobhy** 
 | **Eslam Masry** 
 | **Marwan Ragab** 
