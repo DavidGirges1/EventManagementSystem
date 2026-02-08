@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="900" styleClass="root" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pl2finalproject.controllers.LoginController">
+
+    <center>
+        <VBox alignment="CENTER" prefHeight="592.0" prefWidth="900.0" styleClass="content">
+            <padding><Insets bottom="30" left="30" right="30" top="30" /></padding>
+
+            <VBox maxWidth="420" spacing="12" styleClass="card">
+                <padding><Insets bottom="22" left="22" right="22" top="22" /></padding>
+
+                <Label styleClass="card-title" text="Welcome back" />
+                <Label styleClass="hint" text="Enter your credentials to continue" />
+
+                <Label styleClass="field-label" text="Username" />
+                <TextField fx:id="usernameField" maxWidth="Infinity" promptText="e.g. ahmed" styleClass="input" />
+
+                <Label styleClass="field-label" text="Password" />
+                <PasswordField fx:id="passwordField" maxWidth="Infinity" promptText="••••••••" styleClass="input" />
+
+                <Label fx:id="errorLabel" styleClass="error-text" text="Error" visible="false" wrapText="true" />
+
+                <Button fx:id="loginBtn" maxWidth="Infinity" onAction="#onLogin" styleClass="primary-btn" text="Login" />
+
+                <HBox alignment="CENTER" spacing="6">
+                    <Hyperlink fx:id="ReturnHomeLink" onAction="#onReturnHome" styleClass="link" text="Return  to Home Page" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

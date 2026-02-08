@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pl2finalproject.controllers.SpDashboardController"
+            prefWidth="1100" prefHeight="720"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label fx:id="welcomeLabel" text="Welcome, Service Provider" styleClass="page-title"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#onLogout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="tabs">
+
+            <!-- Tab A: Assigned -->
+            <Tab text="Assigned Requests">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                            <Label text="Requests assigned to you" styleClass="section-title"/>
+                            <HBox HBox.hgrow="ALWAYS"/>
+                            <Button text="Receive" onAction="#onReceive" styleClass="primary-btn"/>
+                            <Button text="View Details" onAction="#onViewDetails" styleClass="secondary-btn"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <TableView fx:id="assignedTable" prefHeight="540" styleClass="table">
+                            <columns>
+                                <TableColumn fx:id="sColRes" text="Reservation #" prefWidth="180"/>
+                                <TableColumn fx:id="sColStatus" text="Status" prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab B: Pricing / Ready Date -->
+            <Tab text="Pricing and Ready Date">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <VBox spacing="12" maxWidth="860" styleClass="card">
+                            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                            <Label text="Set price and ready date" styleClass="section-title"/>
+                            <Label fx:id="selectedBookingLabel" text="No booking selected" styleClass="hint" wrapText="true"/>
+
+                            <HBox spacing="16">
+                                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                    <Label text="Price" styleClass="field-label"/>
+                                    <TextField fx:id="priceField" promptText="e.g. 1500" maxWidth="Infinity" styleClass="input"/>
+                                    <Button text="Set Price" onAction="#onSetPrice" styleClass="primary-btn" maxWidth="Infinity"/>
+                                </VBox>
+
+                                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                    <Label text="Ready Date" styleClass="field-label"/>
+                                    <DatePicker fx:id="readyDatePicker" maxWidth="Infinity" styleClass="input"/>
+                                    <Button text="Set Ready Date" onAction="#onSetReadyDate" styleClass="primary-btn" maxWidth="Infinity"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Mark Ready (Return to PM)" onAction="#onMarkReady" styleClass="secondary-btn"/>
+                            </HBox>
+
+                            <Label text="Tip: select a booking in the 'Assigned Requests' tab first." styleClass="hint"/>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

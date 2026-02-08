@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pl2finalproject.controllers.PmDashboardController"
+            prefWidth="1100" prefHeight="720"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label fx:id="welcomeLabel" text="Welcome, Project Manager" styleClass="page-title"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#onLogout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="tabs">
+
+            <!-- Tab A -->
+            <Tab text="My Requests">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                            <Label text="Requests assigned to you" styleClass="section-title"/>
+                            <HBox HBox.hgrow="ALWAYS"/>
+                            <Button text="Receive Requests" onAction="#onReceiveRequests" styleClass="primary-btn"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <TableView fx:id="myRequestsTable" prefHeight="520" styleClass="table">
+                            <columns>
+                                <TableColumn fx:id="aColRes" text="Reservation #" prefWidth="180"/>
+                                <TableColumn fx:id="aColStatus" text="Status" prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab B -->
+            <Tab text="Assign to Service Provider">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <VBox spacing="12">
+                            <Label text="Bookings ready to assign to a Service Provider" styleClass="section-title"/>
+
+                            <TableView fx:id="assignableTable" prefHeight="460" styleClass="table">
+                                <columns>
+                                    <TableColumn fx:id="bColRes" text="Reservation #" prefWidth="180"/>
+                                    <TableColumn fx:id="bColStatus" text="Status" prefWidth="220"/>
+                                </columns>
+                            </TableView>
+
+
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                                <Label text="Service Provider:" styleClass="field-label"/>
+                                <ComboBox fx:id="spCombo" promptText="Select Service Provider..." prefWidth="320" styleClass="input"/>
+                                <HBox HBox.hgrow="ALWAYS"/>
+                                <Button text="Assign" onAction="#onSendToSp" styleClass="primary-btn" prefWidth="140"/>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab C -->
+            <Tab text="Generate Bill">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <VBox spacing="12" maxWidth="820" styleClass="card">
+                            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                            <Label text="Generate a bill for a customer" styleClass="section-title"/>
+                            <Label text="Bills are generated when a READY booking exists for the selected customer." styleClass="hint" wrapText="true"/>
+
+                            <Label text="Customer" styleClass="field-label"/>
+                            <ComboBox fx:id="customerCombo" promptText="Select customer..." maxWidth="Infinity" styleClass="input"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Generate" onAction="#onGenerateBill" styleClass="primary-btn" prefWidth="140"/>
+                            </HBox>
+
+                            <Label text="Bill Output" styleClass="field-label"/>
+                            <TextArea fx:id="billArea" editable="false" wrapText="true" prefHeight="260" styleClass="textarea"/>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab D -->
+<!--            <Tab text="Contact Customer">-->
+<!--                <BorderPane styleClass="tab-content">-->
+<!--                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>-->
+
+<!--                    <center>-->
+<!--                        <VBox spacing="12" maxWidth="820" styleClass="card">-->
+<!--                            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>-->
+
+<!--                            <Label text="Send a message to a customer" styleClass="section-title"/>-->
+
+<!--                            <Label text="Customer" styleClass="field-label"/>-->
+<!--                            <ComboBox fx:id="contactCustomerCombo" promptText="Select customer..." maxWidth="Infinity" styleClass="input"/>-->
+
+<!--                            <Label text="Message" styleClass="field-label"/>-->
+<!--                            <TextArea fx:id="messageArea" promptText="Type message..." wrapText="true" prefHeight="240" styleClass="textarea"/>-->
+
+<!--                            <HBox spacing="10" alignment="CENTER_RIGHT">-->
+<!--                                <Button text="Send" onAction="#onSendMessageToCustomer" styleClass="primary-btn" prefWidth="120"/>-->
+<!--                            </HBox>-->
+<!--                        </VBox>-->
+<!--                    </center>-->
+<!--                </BorderPane>-->
+<!--            </Tab>-->
+
+            <!-- Tab E: Messages -->
+            <Tab text="Messages">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                            <Label text="Messages (Booking Thread)" styleClass="section-title"/>
+                            <Label text="Booking:" styleClass="field-label"/>
+                            <ComboBox fx:id="pmMsgBookingCombo" promptText="Select booking..." prefWidth="320" styleClass="input"/>
+                            <Button text="Refresh" onAction="#onRefreshMessages" styleClass="secondary-btn"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <VBox spacing="10">
+                            <TableView fx:id="pmMessagesTable" prefHeight="360" styleClass="table">
+                                <columns>
+                                    <TableColumn fx:id="pmMColTime" text="Time" prefWidth="180"/>
+                                    <TableColumn fx:id="pmMColFrom" text="From" prefWidth="160"/>
+                                    <TableColumn fx:id="pmMColType" text="Type" prefWidth="120"/>
+                                    <TableColumn fx:id="pmMColPreview" text="Preview" prefWidth="520"/>
+                                </columns>
+                            </TableView>
+
+                            <Label text="Message Body" styleClass="field-label"/>
+                            <TextArea fx:id="pmMessageBodyArea" editable="false" wrapText="true" prefHeight="140" styleClass="textarea"/>
+                        </VBox>
+                    </center>
+
+                    <bottom>
+                        <VBox spacing="10" styleClass="card">
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                            <Label text="Send to customer (for selected booking)" styleClass="hint"/>
+
+                            <TextArea fx:id="pmComposeArea" promptText="Type your message..." wrapText="true" prefHeight="120" styleClass="textarea"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Send" onAction="#onSendMessage" styleClass="primary-btn" prefWidth="120"/>
+                            </HBox>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+
+        </TabPane>
+    </center>
+
+</BorderPane>

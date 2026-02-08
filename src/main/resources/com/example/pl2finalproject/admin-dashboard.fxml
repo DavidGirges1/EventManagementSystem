@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pl2finalproject.controllers.AdminDashboardController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label fx:id="welcomeLabel" text="Welcome, Admin" styleClass="page-title"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#onLogout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="tabs">
+            <!-- Tab A: Pending Requests -->
+            <Tab text="Pending Requests">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <VBox spacing="12">
+                            <Label text="Pending Customer Requests" styleClass="section-title"/>
+
+                            <TableView fx:id="pendingTable" prefHeight="420" styleClass="table">
+                                <columns>
+                                    <TableColumn fx:id="pColRes" text="Reservation #" prefWidth="160"/>
+                                    <TableColumn fx:id="pColStatus" text="Status" prefWidth="220"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                                <Button text="Refresh" onAction="#onRefreshPending" styleClass="secondary-btn"/>
+                                <HBox HBox.hgrow="ALWAYS"/>
+                                <Label text="Assign to PM:" styleClass="field-label"/>
+                                <ComboBox fx:id="pmCombo" promptText="Select Project Manager..." prefWidth="260" styleClass="input"/>
+                                <Button fx:id="assignBtn" text="Assign" onAction="#onAssignToPm" styleClass="primary-btn"/>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab B: Users CRUD -->
+            <Tab text="Users (CRUD)">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <HBox spacing="16">
+                            <!-- Users table -->
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="System Users" styleClass="section-title"/>
+                                    <HBox HBox.hgrow="ALWAYS"/>
+                                    <Button text="Refresh" onAction="#onRefreshUsers" styleClass="secondary-btn"/>
+                                </HBox>
+
+                                <TableView fx:id="usersTable" prefHeight="520" styleClass="table">
+                                    <columns>
+                                        <TableColumn fx:id="uColId" text="ID" prefWidth="80"/>
+                                        <TableColumn fx:id="uColUsername" text="Username" prefWidth="170"/>
+                                        <TableColumn fx:id="uColEmail" text="Email" prefWidth="260"/>
+                                        <TableColumn fx:id="uColRole" text="Role" prefWidth="160"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                            <!-- Form -->
+                            <VBox spacing="12" prefWidth="360" styleClass="card">
+                                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                                <Label text="User Form" styleClass="card-title"/>
+                                <Label text="Select a user to auto-fill the form, then Update/Delete." styleClass="hint" wrapText="true"/>
+
+                                <Label text="Username" styleClass="field-label"/>
+                                <TextField fx:id="usernameField" promptText="username" maxWidth="Infinity" styleClass="input"/>
+
+                                <Label text="Password" styleClass="field-label"/>
+                                <PasswordField fx:id="passwordField" promptText="new password (optional for update)" maxWidth="Infinity" styleClass="input"/>
+
+                                <Label text="Email" styleClass="field-label"/>
+                                <TextField fx:id="emailField" promptText="name@example.com" maxWidth="Infinity" styleClass="input"/>
+
+                                <Label text="Role (required for Add)" styleClass="field-label"/>
+                                <ComboBox fx:id="roleCombo" promptText="Select role..." maxWidth="Infinity" styleClass="input"/>
+
+                                <HBox spacing="10" alignment="CENTER">
+                                    <Button text="Add" onAction="#onAddUser" styleClass="primary-btn" prefWidth="90"/>
+                                    <Button text="Update" onAction="#onUpdateUser" styleClass="secondary-btn" prefWidth="90"/>
+                                    <Button text="Delete" onAction="#onDeleteUser" styleClass="danger-btn" prefWidth="90"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+
+</BorderPane>

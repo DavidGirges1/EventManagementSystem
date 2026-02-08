@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pl2finalproject.controllers.CustomerDashboardController"
+            prefWidth="1100" prefHeight="700"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label fx:id="welcomeLabel" text="Welcome, Customer" styleClass="page-title"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button fx:id="logoutBtn" text="Logout" onAction="#onLogout" styleClass="danger-btn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="tabs">
+            <!-- Tab A: Book Event -->
+            <Tab text="Book Event">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <center>
+                        <VBox spacing="12" maxWidth="760" styleClass="card">
+                            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                            <Label text="Create a Booking" styleClass="section-title"/>
+                            <Label text="Describe your event requirements (venue, theme, date, guests, etc.)." styleClass="hint" wrapText="true"/>
+
+                            <TextArea fx:id="eventDetailsArea"
+                                      promptText="Type event details here..."
+                                      wrapText="true"
+                                      prefHeight="260"
+                                      styleClass="textarea"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Create Booking" onAction="#onBookEvent" styleClass="primary-btn" prefWidth="160"/>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <!-- Tab B: My Bookings -->
+            <Tab text="My Bookings">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                            <Label text="Your bookings" styleClass="section-title"/>
+                            <HBox HBox.hgrow="ALWAYS"/>
+                            <Button text="Refresh" onAction="#onRefresh" styleClass="secondary-btn"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <VBox spacing="10">
+                            <TableView fx:id="bookingsTable" prefHeight="480" styleClass="table">
+                                <columns>
+                                    <TableColumn fx:id="colRes" text="Reservation #" prefWidth="160"/>
+                                    <TableColumn fx:id="colStatus" text="Status" prefWidth="180"/>
+                                    <TableColumn fx:id="colPrice" text="Price" prefWidth="130"/>
+                                    <TableColumn fx:id="colReadyDate" text="Ready Date" prefWidth="170"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="View Details" onAction="#onViewDetails" styleClass="secondary-btn"/>
+                                <Button text="Edit (Pending)" onAction="#onEdit" styleClass="secondary-btn"/>
+                                <Button text="Cancel" onAction="#onCancel" styleClass="danger-btn"/>
+                            </HBox>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+
+            <!-- Tab C: Messages -->
+            <Tab text="Messages">
+                <BorderPane styleClass="tab-content">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+                            <Label text="Messages (Booking Thread)" styleClass="section-title"/>
+                            <Label text="Booking:" styleClass="field-label"/>
+                            <ComboBox fx:id="msgBookingCombo" promptText="Select booking..." prefWidth="260" styleClass="input"/>
+                            <Button text="Refresh" onAction="#onRefreshMessages" styleClass="secondary-btn"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <VBox spacing="10">
+                            <TableView fx:id="messagesTable" prefHeight="360" styleClass="table">
+                                <columns>
+                                    <TableColumn fx:id="mColTime" text="Time" prefWidth="180"/>
+                                    <TableColumn fx:id="mColFrom" text="From" prefWidth="160"/>
+                                    <TableColumn fx:id="mColType" text="Type" prefWidth="120"/>
+                                    <TableColumn fx:id="mColPreview" text="Preview" prefWidth="520"/>
+                                </columns>
+                            </TableView>
+
+                            <Label text="Message Body" styleClass="field-label"/>
+                            <TextArea fx:id="messageBodyArea" editable="false" wrapText="true" prefHeight="140" styleClass="textarea"/>
+                        </VBox>
+                    </center>
+
+                    <bottom>
+                        <VBox spacing="10" styleClass="card">
+                            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                            <Label text="Send to your assigned PM (for selected booking)" styleClass="hint"/>
+
+                            <TextArea fx:id="composeArea" promptText="Type your message..." wrapText="true" prefHeight="120" styleClass="textarea"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Send" onAction="#onSendMessage" styleClass="primary-btn" prefWidth="120"/>
+                            </HBox>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
